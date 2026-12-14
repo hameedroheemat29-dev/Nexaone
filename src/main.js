@@ -1,0 +1,358 @@
+import './style.css';
+
+const iconPaths = {
+  'shield-check': '<path d="M12 3 19 6v5.1c0 4.5-3 8.1-7 9.9-4-1.8-7-5.4-7-9.9V6l7-3Z"/><path d="m9 12 2 2 4-4"/>',
+  eye: '<path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/>',
+  'eye-off': '<path d="m3 3 18 18"/><path d="M10.6 6.2A9.5 9.5 0 0 1 12 6c6.1 0 9.5 6 9.5 6a15 15 0 0 1-3.1 3.7"/><path d="M6.2 6.8C3.8 8.5 2.5 12 2.5 12s3.4 6 9.5 6c1 0 1.9-.2 2.7-.5"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  phone: '<rect x="5.5" y="2.5" width="13" height="19" rx="2.4"/><path d="M9 5.8h6M10.5 18.2h3"/>',
+  wifi: '<path d="M2.5 8.8a15.3 15.3 0 0 1 19 0"/><path d="M5.8 12.3a10 10 0 0 1 12.4 0"/><path d="M9.1 15.7a4.7 4.7 0 0 1 5.8 0"/><circle cx="12" cy="19" r=".8" fill="currentColor" stroke="none"/>',
+  bolt: '<path d="m13.2 2.8-9 10.5h6.2l-.7 8 9-10.6h-6.2l.7-7.9Z"/>',
+  tv: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="m8 3 4 3 4-3M8 22h8"/>',
+  book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8M8 10h6"/>',
+  router: '<rect x="3" y="11" width="18" height="9" rx="2"/><path d="M7 11V6m10 5V6M7 16h.01M11 16h.01M15 16h.01M6 5a1 1 0 0 1 2 0m8 0a1 1 0 0 1 2 0"/>',
+  game: '<path d="M6.5 9h11a4 4 0 0 1 3.8 5.2l-.5 1.7a2.3 2.3 0 0 1-3.7 1.1l-2.1-1.7H9l-2.1 1.7a2.3 2.3 0 0 1-3.7-1.1l-.5-1.7A4 4 0 0 1 6.5 9Z"/><path d="M7 12v4m-2-2h4m7-1h.01M18 15h.01"/>',
+  droplet: '<path d="M12 3.2s6.5 7.3 6.5 11.7a6.5 6.5 0 0 1-13 0C5.5 10.5 12 3.2 12 3.2Z"/><path d="M9 15.5c.3 1.1 1.1 1.8 2.3 2"/>',
+  arrow: '<path d="M5 12h14m-6-6 6 6-6 6"/>',
+  'arrow-up-right': '<path d="M7 17 17 7M7 7h10v10"/>',
+  check: '<path d="m5 12 4 4L19 6"/>',
+  'check-circle': '<circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/>',
+  close: '<path d="m6 6 12 12M18 6 6 18"/>',
+  grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/>',
+  layers: '<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+  sparkles: '<path d="m12 3 1.6 5.4L19 10l-5.4 1.6L12 17l-1.6-5.4L5 10l5.4-1.6L12 3Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16ZM5 2l.6 1.7L7.3 4.3l-1.7.6L5 6.6l-.6-1.7-1.7-.6 1.7-.6L5 2Z"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>',
+};
+
+function icon(name, size = 20) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconPaths[name] || iconPaths.sparkles}</svg>`;
+}
+
+document.querySelectorAll('[data-icon]').forEach((element) => {
+  element.innerHTML = icon(element.dataset.icon, Number(element.dataset.iconSize) || 20);
+});
+
+document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+const services = [
+  { id: 'airtime', name: 'Airtime', description: 'Top up any major network', icon: 'phone', tone: 'blue', category: 'topups' },
+  { id: 'data', name: 'Data bundles', description: 'Stay connected for less', icon: 'wifi', tone: 'cyan', category: 'topups' },
+  { id: 'electricity', name: 'Electricity', description: 'Pay for prepaid or postpaid', icon: 'bolt', tone: 'amber', category: 'utilities' },
+  { id: 'tv', name: 'TV subscriptions', description: 'Renew your favourite channels', icon: 'tv', tone: 'purple', category: 'subscriptions' },
+  { id: 'education', name: 'Education', description: 'Exam pins and learning tools', icon: 'book', tone: 'green', category: 'more' },
+  { id: 'internet', name: 'Internet', description: 'Broadband and home internet', icon: 'router', tone: 'sky', category: 'subscriptions' },
+  { id: 'betting', name: 'Betting wallet', description: 'Fund supported platforms', icon: 'game', tone: 'rose', category: 'more' },
+  { id: 'water', name: 'Water bills', description: 'Settle your water bill', icon: 'droplet', tone: 'teal', category: 'utilities' },
+];
+
+const serviceConfigs = {
+  airtime: {
+    eyebrow: 'MOBILE TOP-UP',
+    title: 'Buy airtime',
+    subtitle: 'Choose a network and enter the number you want to top up.',
+    fields: [
+      { type: 'select', name: 'provider', label: 'Mobile network', placeholder: 'Choose a network', options: ['MTN', 'Airtel', 'Glo', '9mobile'], full: false },
+      { type: 'input', name: 'recipient', label: 'Phone number', placeholder: 'e.g. 0803 123 4567', inputType: 'tel', autocomplete: 'tel', pattern: '[0-9+() -]{10,18}', full: true },
+      { type: 'amount', name: 'amount', label: 'Amount', placeholder: 'Enter amount', full: true },
+    ],
+  },
+  data: {
+    eyebrow: 'DATA BUNDLE',
+    title: 'Buy a data bundle',
+    subtitle: 'Choose a sample bundle and the mobile number to receive it.',
+    fields: [
+      { type: 'select', name: 'provider', label: 'Mobile network', placeholder: 'Choose a network', options: ['MTN', 'Airtel', 'Glo', '9mobile'], full: false },
+      { type: 'select', name: 'plan', label: 'Data plan', placeholder: 'Choose a bundle', priceSelect: true, options: [
+        { value: '1gb-7', label: '1 GB · 7 days — ₦800', price: 800 },
+        { value: '2gb-30', label: '2 GB · 30 days — ₦1,500', price: 1500 },
+        { value: '5gb-30', label: '5 GB · 30 days — ₦3,500', price: 3500 },
+      ], full: false },
+      { type: 'input', name: 'recipient', label: 'Phone number', placeholder: 'e.g. 0803 123 4567', inputType: 'tel', autocomplete: 'tel', pattern: '[0-9+() -]{10,18}', full: true },
+    ],
+  },
+  electricity: {
+    eyebrow: 'POWER BILL',
+    title: 'Pay electricity',
+    subtitle: 'Choose your provider and enter the meter details.',
+    fields: [
+      { type: 'select', name: 'provider', label: 'Distribution company', placeholder: 'Choose a provider', options: ['AEDC · Abuja', 'IKEDC · Ikeja', 'EKEDC · Eko', 'KEDCO · Kano', 'PHED · Port Harcourt'], full: true },
+      { type: 'select', name: 'meterType', label: 'Meter type', placeholder: 'Choose meter type', options: ['Prepaid', 'Postpaid'], full: false },
+      { type: 'input', name: 'recipient', label: 'Meter number', placeholder: 'Enter meter number', inputType: 'text', autocomplete: 'off', pattern: '[0-9A-Za-z-]{6,24}', full: false },
+      { type: 'amount', name: 'amount', label: 'Amount', placeholder: 'Enter amount', full: true },
+    ],
+  },
+  tv: {
+    eyebrow: 'TV SUBSCRIPTION',
+    title: 'Renew your TV',
+    subtitle: 'Choose a provider and package to prepare your renewal.',
+    fields: [
+      { type: 'select', name: 'provider', label: 'TV provider', placeholder: 'Choose a provider', options: ['DStv', 'GOtv', 'StarTimes'], full: false },
+      { type: 'select', name: 'package', label: 'Package', placeholder: 'Choose a package', priceSelect: true, options: [
+        { value: 'compact', label: 'Compact · 30 days — ₦15,700', price: 15700 },
+        { value: 'family', label: 'Family · 30 days — ₦6,000', price: 6000 },
+        { value: 'basic', label: 'Basic · 30 days — ₦4,500', price: 4500 },
+      ], full: false },
+      { type: 'input', name: 'recipient', label: 'Smartcard / IUC number', placeholder: 'Enter decoder number', inputType: 'text', autocomplete: 'off', pattern: '[0-9A-Za-z-]{6,24}', full: true },
+    ],
+  },
+  education: {
+    eyebrow: 'EDUCATION & EXAM TOOLS',
+    title: 'Get an exam pin',
+    subtitle: 'Select an exam product and where the pin should be sent.',
+    fields: [
+      { type: 'select', name: 'product', label: 'Exam product', placeholder: 'Choose an exam product', priceSelect: true, options: [
+        { value: 'waec', label: 'WAEC result checker · ₦3,500', price: 3500 },
+        { value: 'jamb', label: 'JAMB e-PIN · ₦6,200', price: 6200 },
+        { value: 'neco', label: 'NECO result checker · ₦1,500', price: 1500 },
+      ], full: true },
+      { type: 'input', name: 'recipient', label: 'Mobile number or email', placeholder: 'Where should we send your pin?', inputType: 'text', autocomplete: 'email', full: true },
+      { type: 'select', name: 'quantity', label: 'Quantity', placeholder: 'Choose quantity', options: ['1', '2', '3'], full: false },
+    ],
+  },
+  internet: {
+    eyebrow: 'INTERNET SERVICE',
+    title: 'Pay for internet',
+    subtitle: 'Choose an internet provider and enter your account details.',
+    fields: [
+      { type: 'select', name: 'provider', label: 'Internet provider', placeholder: 'Choose a provider', options: ['Smile', 'Spectranet', 'MTN Fibre', 'Airtel Fibre'], full: false },
+      { type: 'input', name: 'recipient', label: 'Account ID or phone number', placeholder: 'Enter your account details', inputType: 'text', autocomplete: 'off', full: true },
+      { type: 'amount', name: 'amount', label: 'Amount', placeholder: 'Enter amount', full: true },
+    ],
+  },
+  betting: {
+    eyebrow: 'BETTING WALLET',
+    title: 'Fund a betting wallet',
+    subtitle: 'Choose a platform and enter the account you want to fund.',
+    fields: [
+      { type: 'select', name: 'provider', label: 'Platform', placeholder: 'Choose a platform', options: ['Bet9ja', 'SportyBet', '1xBet', 'BetKing'], full: false },
+      { type: 'input', name: 'recipient', label: 'Account ID', placeholder: 'Enter your account ID', inputType: 'text', autocomplete: 'off', full: true },
+      { type: 'amount', name: 'amount', label: 'Amount', placeholder: 'Enter amount', full: true },
+    ],
+  },
+  water: {
+    eyebrow: 'WATER BILL',
+    title: 'Pay a water bill',
+    subtitle: 'Choose a provider and enter the customer account number.',
+    fields: [
+      { type: 'select', name: 'provider', label: 'Water provider', placeholder: 'Choose a provider', options: ['FCT Water Board', 'Lagos Water Corporation', 'Other'], full: false },
+      { type: 'input', name: 'recipient', label: 'Customer account number', placeholder: 'Enter account number', inputType: 'text', autocomplete: 'off', full: true },
+      { type: 'amount', name: 'amount', label: 'Amount', placeholder: 'Enter amount', full: true },
+    ],
+  },
+};
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (character) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  })[character]);
+}
+
+function renderServiceCard(service, index) {
+  return `
+    <button class="service-card" type="button" data-service="${service.id}" data-category="${service.category}" aria-haspopup="dialog" style="animation-delay:${index * 35}ms">
+      <span class="service-card-top">
+        <span class="service-icon tone-${service.tone}">${icon(service.icon, 21)}</span>
+        <span class="service-arrow">${icon('arrow-up-right', 15)}</span>
+      </span>
+      <span class="service-title">${service.name}</span>
+      <span class="service-description">${service.description}</span>
+    </button>
+  `;
+}
+
+const servicesGrid = document.getElementById('servicesGrid');
+servicesGrid.innerHTML = services.map(renderServiceCard).join('');
+
+function renderField(field) {
+  const fieldId = `payment-${field.name}`;
+  const fieldClass = `form-field${field.full ? ' form-field--full' : ''}`;
+  const required = field.required === false ? '' : ' required';
+
+  if (field.type === 'select') {
+    const priceAttribute = field.priceSelect ? ' data-price-select="true"' : '';
+    const options = field.options.map((item) => {
+      const option = typeof item === 'string' ? { value: item, label: item } : item;
+      const price = option.price === undefined ? '' : ` data-price="${option.price}"`;
+      return `<option value="${escapeHtml(option.value)}"${price}>${escapeHtml(option.label)}</option>`;
+    }).join('');
+    return `<label class="${fieldClass}" for="${fieldId}"><span>${escapeHtml(field.label)}</span><select class="form-control" id="${fieldId}" name="${escapeHtml(field.name)}"${required}${priceAttribute}><option value="" selected disabled>${escapeHtml(field.placeholder || 'Choose an option')}</option>${options}</select></label>`;
+  }
+
+  if (field.type === 'amount') {
+    return `<label class="${fieldClass}" for="${fieldId}"><span>${escapeHtml(field.label)}</span><span class="amount-control"><span class="currency-prefix">₦</span><input class="form-control" id="${fieldId}" name="${escapeHtml(field.name)}" type="number" min="50" step="50" inputmode="numeric" placeholder="${escapeHtml(field.placeholder || 'Enter amount')}" required /></span></label>`;
+  }
+
+  const inputType = field.inputType || 'text';
+  const pattern = field.pattern ? ` pattern="${escapeHtml(field.pattern)}"` : '';
+  const autocomplete = field.autocomplete ? ` autocomplete="${escapeHtml(field.autocomplete)}"` : '';
+  const minlength = field.minlength ? ` minlength="${field.minlength}"` : '';
+  return `<label class="${fieldClass}" for="${fieldId}"><span>${escapeHtml(field.label)}</span><input class="form-control" id="${fieldId}" name="${escapeHtml(field.name)}" type="${escapeHtml(inputType)}" placeholder="${escapeHtml(field.placeholder || '')}"${autocomplete}${pattern}${minlength}${required} /></label>`;
+}
+
+const serviceDialog = document.getElementById('serviceDialog');
+const paymentForm = document.getElementById('paymentForm');
+const serviceFields = document.getElementById('serviceFields');
+const paymentResult = document.getElementById('paymentResult');
+let activeService = null;
+
+function openService(serviceId) {
+  const service = services.find((item) => item.id === serviceId);
+  const config = serviceConfigs[serviceId];
+  if (!service || !config) return;
+
+  activeService = service;
+  document.getElementById('serviceDialogEyebrow').textContent = config.eyebrow;
+  document.getElementById('serviceDialogTitle').textContent = config.title;
+  document.getElementById('serviceDialogSubtitle').textContent = config.subtitle;
+  serviceFields.innerHTML = config.fields.map(renderField).join('');
+  paymentForm.reset();
+  paymentForm.hidden = false;
+  paymentResult.hidden = true;
+  if (!serviceDialog.open) serviceDialog.showModal();
+}
+
+function formatNaira(amount) {
+  if (!Number.isFinite(amount) || amount < 0) return '—';
+  return `₦${Math.round(amount).toLocaleString('en-NG')}`;
+}
+
+function getEstimatedAmount(form) {
+  const amountField = form.querySelector('[name="amount"]');
+  if (amountField) return Number(amountField.value);
+
+  const priceSelect = form.querySelector('select[data-price-select]');
+  if (!priceSelect) return 0;
+  const selectedOption = priceSelect.options[priceSelect.selectedIndex];
+  const itemPrice = Number(selectedOption?.dataset.price || 0);
+  const quantity = Number(form.querySelector('[name="quantity"]')?.value || 1);
+  return itemPrice * quantity;
+}
+
+paymentForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  if (!paymentForm.reportValidity() || !activeService) return;
+
+  const data = new FormData(paymentForm);
+  const recipient = String(data.get('recipient') || '—');
+  const providerSelect = paymentForm.querySelector('select[name="provider"]');
+  const productSelect = paymentForm.querySelector('select[data-price-select]');
+  const serviceDetail = providerSelect?.selectedOptions[0]?.textContent || productSelect?.selectedOptions[0]?.textContent || '';
+  const serviceName = serviceDetail ? `${activeService.name} · ${serviceDetail.split('—')[0].trim()}` : activeService.name;
+  const estimate = getEstimatedAmount(paymentForm);
+
+  document.getElementById('resultService').textContent = serviceName;
+  document.getElementById('resultRecipient').textContent = recipient;
+  document.getElementById('resultAmount').textContent = formatNaira(estimate);
+  document.getElementById('resultReference').textContent = `NX-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
+  paymentForm.hidden = true;
+  paymentResult.hidden = false;
+});
+
+document.getElementById('editPayment').addEventListener('click', () => {
+  paymentResult.hidden = true;
+  paymentForm.hidden = false;
+});
+
+// Service filters
+const filterButtons = [...document.querySelectorAll('.filter-button')];
+filterButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    filterButtons.forEach((filter) => {
+      const selected = filter === button;
+      filter.classList.toggle('is-active', selected);
+      filter.setAttribute('aria-pressed', String(selected));
+    });
+    const filter = button.dataset.filter;
+    servicesGrid.querySelectorAll('.service-card').forEach((card) => {
+      card.classList.toggle('is-hidden', filter !== 'all' && card.dataset.category !== filter);
+    });
+  });
+});
+
+// Account dialog (front-end preview only)
+const authDialog = document.getElementById('authDialog');
+const authForm = document.getElementById('authForm');
+const authNameField = document.getElementById('authNameField');
+const authNameInput = authNameField.querySelector('input');
+const authSwitch = document.getElementById('authSwitch');
+let authMode = 'signup';
+
+function openAuth(mode = 'signup') {
+  authMode = mode;
+  const isSignup = mode === 'signup';
+  document.getElementById('authDialogTitle').textContent = isSignup ? 'Create your account' : 'Welcome back';
+  document.getElementById('authDialogSubtitle').textContent = isSignup ? 'A simpler way to stay on top of the everyday.' : 'Log in to continue to your Nexaone account.';
+  document.getElementById('authSubmit').textContent = isSignup ? 'Create account' : 'Log in';
+  authNameField.hidden = !isSignup;
+  authNameInput.required = isSignup;
+  authNameInput.autocomplete = isSignup ? 'name' : 'off';
+  document.getElementById('authMessage').textContent = 'Sign-in and account creation will be available when authentication is connected.';
+  authForm.reset();
+  if (authDialog.open) authDialog.close();
+  authDialog.showModal();
+}
+
+authSwitch.innerHTML = 'Already have an account? <button type="button" data-auth-mode="login">Log in</button>';
+authForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  if (!authForm.reportValidity()) return;
+  const action = authMode === 'signup' ? 'Account creation' : 'Sign-in';
+  document.getElementById('authMessage').textContent = `${action} isn't connected in this preview, so no account details were submitted.`;
+});
+
+// Global button actions
+const mainNav = document.getElementById('mainNav');
+const menuToggle = document.querySelector('.menu-toggle');
+menuToggle.addEventListener('click', () => {
+  const isOpen = mainNav.classList.toggle('is-open');
+  menuToggle.setAttribute('aria-expanded', String(isOpen));
+  menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+});
+
+document.querySelectorAll('#mainNav a').forEach((link) => {
+  link.addEventListener('click', () => {
+    mainNav.classList.remove('is-open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Open menu');
+  });
+});
+
+document.addEventListener('click', (event) => {
+  const serviceTrigger = event.target.closest('[data-open-service], [data-service]');
+  if (serviceTrigger) {
+    openService(serviceTrigger.dataset.openService || serviceTrigger.dataset.service);
+    return;
+  }
+
+  const authTrigger = event.target.closest('[data-auth-mode]');
+  if (authTrigger) {
+    event.preventDefault();
+    openAuth(authTrigger.dataset.authMode);
+    return;
+  }
+
+  const closeTrigger = event.target.closest('[data-close-dialog]');
+  if (closeTrigger) {
+    document.getElementById(closeTrigger.dataset.closeDialog)?.close();
+  }
+});
+
+[serviceDialog, authDialog].forEach((dialog) => {
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+});
+
+const balanceToggle = document.getElementById('balanceToggle');
+const balanceAmount = document.getElementById('balanceAmount');
+const visibleBalance = '₦25,000.00';
+let balanceIsVisible = true;
+balanceToggle.addEventListener('click', () => {
+  balanceIsVisible = !balanceIsVisible;
+  balanceAmount.textContent = balanceIsVisible ? visibleBalance : '••••••••';
+  balanceToggle.setAttribute('aria-pressed', String(!balanceIsVisible));
+  balanceToggle.setAttribute('aria-label', balanceIsVisible ? 'Hide balance' : 'Show balance');
+  balanceToggle.innerHTML = icon(balanceIsVisible ? 'eye' : 'eye-off', 16);
+});

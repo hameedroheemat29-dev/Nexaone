@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8faff" />
+    <meta
+      name="description"
+      content="Nexaone makes everyday payments simple. Buy airtime and data, pay electricity bills, renew TV, and more—all in one place."
+    />
+    <link rel="icon" type="image/png" href="/assets/nexaone-logo.png" />
+    <title>Nexaone — Everyday payments, made easy</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="site-header">
+        <div class="nav-container">
+          <a class="brand" href="#top" aria-label="Nexaone home">
+            <img src="/assets/nexaone-logo.png" alt="" class="brand-logo" />
+            <span class="brand-wordmark">Nexa<span>one</span></span>
+          </a>
+
+          <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+            <a href="#services">Services</a>
+            <a href="#how-it-works">How it works</a>
+            <a href="#why-nexaone">Why Nexaone</a>
+            <a href="#footer">Help centre</a>
+          </nav>
+
+          <div class="nav-actions">
+            <button class="button button-quiet" type="button" data-auth-mode="login">Log in</button>
+            <button class="button button-primary button-small" type="button" data-auth-mode="signup">Create account <span class="button-arrow" aria-hidden="true">↗</span></button>
+          </div>
+
+          <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
+            <span></span><span></span>
+          </button>
+        </div>
+      </header>
+
+      <main id="top">
+        <section class="hero-section" aria-labelledby="hero-title">
+          <div class="hero-glow hero-glow-one" aria-hidden="true"></div>
+          <div class="hero-glow hero-glow-two" aria-hidden="true"></div>
+          <div class="hero-grid content-width">
+            <div class="hero-copy">
+              <div class="eyebrow"><span class="eyebrow-dot"></span> Your everyday payments, in one place</div>
+              <h1 id="hero-title">Make more room for <span>life.</span></h1>
+              <p class="hero-lead">From a quick airtime top-up to your monthly bills, take care of the essentials simply, securely, and on your schedule.</p>
+              <div class="hero-actions">
+                <button class="button button-primary button-large" type="button" data-auth-mode="signup">Get started <span class="button-arrow" aria-hidden="true">↗</span></button>
+                <a class="button button-outline button-large" href="#services">Explore services <span class="button-arrow" aria-hidden="true">↓</span></a>
+              </div>
+              <div class="hero-assurance">
+                <span class="assurance-icon" aria-hidden="true" data-icon="shield-check"></span>
+                <p><strong>Simple by design.</strong> Clear details at every step, so you stay in control.</p>
+              </div>
+            </div>
+
+            <div class="hero-visual" aria-label="Preview of the Nexaone wallet and quick payment services">
+              <div class="visual-orbit orbit-one" aria-hidden="true"></div>
+              <div class="visual-orbit orbit-two" aria-hidden="true"></div>
+              <div class="visual-spark spark-one" aria-hidden="true">✦</div>
+              <div class="visual-spark spark-two" aria-hidden="true">✦</div>
+
+              <div class="wallet-card">
+                <div class="wallet-card-shine" aria-hidden="true"></div>
+                <div class="wallet-card-top">
+                  <div class="wallet-brand">
+                    <span class="wallet-mark"><img src="/assets/nexaone-logo.png" alt="" /></span>
+                    <span><strong>Nexaone</strong><small>Everyday wallet</small></span>
+                  </div>
+                  <span class="wallet-status"><i></i> Preview</span>
+                </div>
+                <div class="balance-block">
+                  <div class="balance-label">Sample balance <button type="button" class="balance-toggle" id="balanceToggle" aria-label="Hide balance" aria-pressed="false"><span data-icon="eye"></span></button></div>
+                  <div class="balance-amount" id="balanceAmount">₦25,000.00</div>
+                </div>
+                <div class="wallet-card-bottom">
+                  <span class="wallet-card-note"><span class="mini-shield" data-icon="shield-check"></span> Your money, your pace</span>
+                  <button class="wallet-add-button" type="button" data-auth-mode="login"><span data-icon="plus"></span> Add money</button>
+                </div>
+              </div>
+
+              <div class="payment-shortcuts">
+                <div class="shortcuts-heading"><span>Quick payments</span><span class="shortcuts-all">Ready when you are</span></div>
+                <div class="shortcut-list">
+                  <button class="shortcut-item" type="button" data-open-service="airtime"><span class="shortcut-icon shortcut-blue" data-icon="phone"></span><span>Airtime</span></button>
+                  <button class="shortcut-item" type="button" data-open-service="data"><span class="shortcut-icon shortcut-cyan" data-icon="wifi"></span><span>Data</span></button>
+                  <button class="shortcut-item" type="button" data-open-service="electricity"><span class="shortcut-icon shortcut-amber" data-icon="bolt"></span><span>Electricity</span></button>
+                  <button class="shortcut-item" type="button" data-open-service="tv"><span class="shortcut-icon shortcut-purple" data-icon="tv"></span><span>TV</span></button>
+                </div>
+              </div>
+
+              <div class="floating-receipt" aria-hidden="true">
+                <span class="receipt-check" data-icon="check"></span>
+                <span><strong>One less thing to worry about</strong><small>Payments, made easy</small></span>
+              </div>
+            </div>
+          </div>
+          <div class="hero-bottom-line content-width">
+            <span class="hero-bottom-label">One simple home for</span>
+            <div class="hero-service-tags"><span>Airtime &amp; data</span><i></i><span>Power</span><i></i><span>TV</span><i></i><span>Education</span><i></i><span>More</span></div>
+          </div>
+        </section>
+
+        <section class="services-section section-space" id="services" aria-labelledby="services-title">
+          <div class="content-width">
+            <div class="section-heading services-heading">
+              <div>
+                <p class="section-kicker">THE EVERYDAY ESSENTIALS</p>
+                <h2 id="services-title">What would you like to <span>take care of?</span></h2>
+                <p class="section-intro">Choose a service to see how quick and straightforward it can be.</p>
+              </div>
+              <a class="text-link" href="#how-it-works">See how it works <span aria-hidden="true">↗</span></a>
+            </div>
+
+            <div class="service-browser">
+              <div class="service-browser-top">
+                <div class="service-browser-label"><span class="browser-spark" aria-hidden="true">✦</span> Popular services</div>
+                <div class="service-filters" role="group" aria-label="Filter services">
+                  <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All services</button>
+                  <button class="filter-button" type="button" data-filter="topups" aria-pressed="false">Top-ups</button>
+                  <button class="filter-button" type="button" data-filter="utilities" aria-pressed="false">Utilities</button>
+                  <button class="filter-button" type="button" data-filter="subscriptions" aria-pressed="false">Subscriptions</button>
+                  <button class="filter-button" type="button" data-filter="more" aria-pressed="false">More</button>
+                </div>
+              </div>
+              <div class="services-grid" id="servicesGrid" aria-live="polite"></div>
+              <div class="service-browser-foot"><span class="foot-check" data-icon="check"></span> Service details are shown before you continue.</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="how-section section-space" id="how-it-works" aria-labelledby="how-title">
+          <div class="content-width">
+            <div class="section-heading centered-heading">
+              <div>
+                <p class="section-kicker">A FEW SIMPLE STEPS</p>
+                <h2 id="how-title">Payments that fit <span>your day.</span></h2>
+                <p class="section-intro">No long detours. Just the details you need, right when you need them.</p>
+              </div>
+            </div>
+            <div class="steps-grid">
+              <article class="step-card">
+                <div class="step-number">01 <span class="step-icon" data-icon="grid"></span></div>
+                <h3>Choose a service</h3>
+                <p>Pick what you need from airtime, data, utilities, subscriptions, education, and more.</p>
+              </article>
+              <article class="step-card">
+                <div class="step-number">02 <span class="step-icon" data-icon="edit"></span></div>
+                <h3>Enter your details</h3>
+                <p>Tell us where the payment should go and review the information before moving on.</p>
+              </article>
+              <article class="step-card">
+                <div class="step-number">03 <span class="step-icon" data-icon="check-circle"></span></div>
+                <h3>Confirm with confidence</h3>
+                <p>See a clear summary, then complete your payment through your chosen payment method.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="why-section section-space" id="why-nexaone" aria-labelledby="why-title">
+          <div class="content-width">
+            <div class="why-panel">
+              <div class="why-copy">
+                <p class="section-kicker section-kicker-light">BUILT AROUND YOU</p>
+                <h2 id="why-title">A little less hassle.<br /><span>A lot more clarity.</span></h2>
+                <p>Everyday payments shouldn't take over your day. Nexaone brings the essentials together in one calm, easy-to-use place.</p>
+                <a class="button button-light" href="#services">Find your service <span class="button-arrow" aria-hidden="true">↗</span></a>
+              </div>
+              <div class="why-features">
+                <article class="why-feature">
+                  <span class="why-feature-icon" data-icon="layers"></span>
+                  <div><h3>Your essentials, together</h3><p>Move between everyday services without jumping from app to app.</p></div>
+                  <span class="why-feature-check" data-icon="check"></span>
+                </article>
+                <article class="why-feature">
+                  <span class="why-feature-icon" data-icon="eye"></span>
+                  <div><h3>Know what you're paying</h3><p>Review the details and amount before you confirm a payment.</p></div>
+                  <span class="why-feature-check" data-icon="check"></span>
+                </article>
+                <article class="why-feature">
+                  <span class="why-feature-icon" data-icon="clock"></span>
+                  <div><h3>On your schedule</h3><p>Take care of the little things whenever it works for you.</p></div>
+                  <span class="why-feature-check" data-icon="check"></span>
+                </article>
+              </div>
+              <div class="why-decoration" aria-hidden="true"><span></span><span></span><span></span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="closing-section" aria-labelledby="closing-title">
+          <div class="content-width closing-inner">
+            <div class="closing-icon" data-icon="sparkles"></div>
+            <div><p class="section-kicker">MAKE EVERYDAY A LITTLE EASIER</p><h2 id="closing-title">Ready when you are.</h2><p>Bring your everyday payments together with Nexaone.</p></div>
+            <button class="button button-primary button-large" type="button" data-auth-mode="signup">Create your account <span class="button-arrow" aria-hidden="true">↗</span></button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer" id="footer">
+        <div class="content-width">
+          <div class="footer-main">
+            <div class="footer-brand-block">
+              <a class="brand" href="#top" aria-label="Nexaone home">
+                <img src="/assets/nexaone-logo.png" alt="" class="brand-logo" />
+                <span class="brand-wordmark">Nexa<span>one</span></span>
+              </a>
+              <p>Connect. Access. Subscribe.<br />Everyday payments, made simple.</p>
+            </div>
+            <div class="footer-links-group"><h3>Explore</h3><a href="#services">Services</a><a href="#how-it-works">How it works</a><a href="#why-nexaone">Why Nexaone</a></div>
+            <div class="footer-links-group"><h3>Get help</h3><a href="mailto:hello@nexaone.ng">Contact us</a><a href="mailto:support@nexaone.ng">Support</a><a href="#footer">FAQs</a></div>
+            <div class="footer-note"><span class="footer-status"><i></i> Here for the everyday</span><p>Have a question? Our team is just a message away.</p><a class="footer-email" href="mailto:hello@nexaone.ng">hello@nexaone.ng <span aria-hidden="true">↗</span></a></div>
+          </div>
+          <div class="footer-bottom"><span>© <span id="currentYear"></span> Nexaone. All rights reserved.</span><div><a href="#footer">Privacy</a><a href="#footer">Terms</a><span class="footer-location">Made for life in Nigeria <span aria-hidden="true">✦</span></span></div></div>
+        </div>
+      </footer>
+    </div>
+
+    <dialog class="app-dialog service-dialog" id="serviceDialog" aria-labelledby="serviceDialogTitle">
+      <div class="dialog-heading">
+        <div class="dialog-heading-copy"><p class="section-kicker" id="serviceDialogEyebrow">PAYMENT DETAILS</p><h2 id="serviceDialogTitle">Pay a bill</h2><p id="serviceDialogSubtitle">Enter your details to prepare a payment.</p></div>
+        <button class="dialog-close" type="button" aria-label="Close payment dialog" data-close-dialog="serviceDialog"><span data-icon="close"></span></button>
+      </div>
+      <div class="demo-notice"><span class="demo-notice-icon" data-icon="info"></span><span><strong>Preview experience</strong> — no payment will be made. Service options and prices are illustrative.</span></div>
+      <form id="paymentForm" novalidate>
+        <div class="form-fields" id="serviceFields"></div>
+        <div class="dialog-form-foot"><span class="secure-note"><span data-icon="shield-check"></span> Review before you continue</span><button class="button button-primary button-large dialog-submit" type="submit">Review payment <span class="button-arrow" aria-hidden="true">→</span></button></div>
+      </form>
+      <div class="payment-result" id="paymentResult" hidden>
+        <div class="result-illustration"><span data-icon="check"></span></div>
+        <p class="section-kicker">PAYMENT PREVIEW</p>
+        <h3>Your details are ready.</h3>
+        <p class="result-lead">Take a moment to check this summary. No charge has been made.</p>
+        <div class="result-summary">
+          <div><span>Service</span><strong id="resultService">Airtime</strong></div>
+          <div><span>Recipient</span><strong id="resultRecipient">—</strong></div>
+          <div><span>Estimated total</span><strong id="resultAmount">—</strong></div>
+        </div>
+        <div class="result-reference"><span>Preview ID</span><strong id="resultReference">NX-000000</strong></div>
+        <button class="button button-primary button-large result-done" type="button" data-close-dialog="serviceDialog">Done</button>
+        <button class="result-edit" type="button" id="editPayment">Edit details</button>
+      </div>
+    </dialog>
+
+    <dialog class="app-dialog auth-dialog" id="authDialog" aria-labelledby="authDialogTitle">
+      <div class="dialog-heading">
+        <div class="dialog-heading-copy"><p class="section-kicker">WELCOME TO NEXAONE</p><h2 id="authDialogTitle">Create your account</h2><p id="authDialogSubtitle">A simpler way to stay on top of the everyday.</p></div>
+        <button class="dialog-close" type="button" aria-label="Close account dialog" data-close-dialog="authDialog"><span data-icon="close"></span></button>
+      </div>
+      <div class="demo-notice"><span class="demo-notice-icon" data-icon="info"></span><span>This website preview isn't connected to an account service yet.</span></div>
+      <form id="authForm">
+        <div class="auth-name-field" id="authNameField">
+          <label class="form-field"><span>Full name</span><input class="form-control" type="text" name="fullName" placeholder="Your name" autocomplete="name" required /></label>
+        </div>
+        <label class="form-field"><span>Email address</span><input class="form-control" type="email" name="email" placeholder="you@example.com" autocomplete="email" required /></label>
+        <label class="form-field"><span>Password</span><input class="form-control" type="password" name="password" placeholder="At least 8 characters" minlength="8" autocomplete="new-password" required /></label>
+        <p class="auth-message" id="authMessage" aria-live="polite">Sign-in and account creation will be available when authentication is connected.</p>
+        <button class="button button-primary button-large auth-submit" type="submit" id="authSubmit">Create account</button>
+      </form>
+      <p class="auth-switch" id="authSwitch">Already have an account? <button type="button" data-auth-mode="login">Log in</button></p>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
