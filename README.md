@@ -1,6 +1,6 @@
 # Nexaone
 
-A responsive, front-end prototype for a Nigerian everyday-payments website. The visual direction uses a simple fintech dashboard and service-grid flow, with Nexaone's blue/cyan brand colors and the supplied logo.
+A responsive, app-style payments dashboard for a Nigerian everyday-payments service. It uses the supplied Nexaone logo and a compact, OPay-inspired home-screen layout while keeping Nexaone's identity.
 
 ## Run locally
 
@@ -13,8 +13,9 @@ Create a production build with `npm run build`.
 
 ## Included
 
-- Responsive landing page with service categories for airtime, data, electricity, TV, education, internet, betting, and water.
-- Interactive service filters, balance visibility toggle, account dialog, and payment-detail/review flows.
+- Quick service tiles for airtime, data, betting, TV, electricity, education, internet, and water.
+- Bottom navigation, account prompt, share action, and responsive dashboard layout.
+- Interactive payment-detail and review previews.
 - Supplied Nexaone logo in `public/assets/nexaone-logo.png`.
 
 ## Prototype note

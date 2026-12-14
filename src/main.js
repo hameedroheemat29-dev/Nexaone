@@ -24,6 +24,12 @@ const iconPaths = {
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
   sparkles: '<path d="m12 3 1.6 5.4L19 10l-5.4 1.6L12 17l-1.6-5.4L5 10l5.4-1.6L12 3Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16ZM5 2l.6 1.7L7.3 4.3l-1.7.6L5 6.6l-.6-1.7-1.7-.6 1.7-.6L5 2Z"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>',
+  home: '<path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-6h6v6"/>',
+  headset: '<path d="M4 13v-2a8 8 0 0 1 16 0v2"/><path d="M4 13h3v6H6a2 2 0 0 1-2-2v-4Zm16 0h-3v6h1a2 2 0 0 0 2-2v-4Z"/><path d="M17 20h-4"/>',
+  bell: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/>',
+  user: '<circle cx="12" cy="8" r="3.5"/><path d="M5 21v-1.5a7 7 0 0 1 14 0V21Z"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',
+  share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.6 6.6-4.1m-6.6 7.9 6.6 4.1"/>',
 };
 
 function icon(name, size = 20) {
@@ -34,17 +40,15 @@ document.querySelectorAll('[data-icon]').forEach((element) => {
   element.innerHTML = icon(element.dataset.icon, Number(element.dataset.iconSize) || 20);
 });
 
-document.getElementById('currentYear').textContent = new Date().getFullYear();
-
 const services = [
   { id: 'airtime', name: 'Airtime', description: 'Top up any major network', icon: 'phone', tone: 'blue', category: 'topups' },
-  { id: 'data', name: 'Data bundles', description: 'Stay connected for less', icon: 'wifi', tone: 'cyan', category: 'topups' },
+  { id: 'data', name: 'Data', description: 'Choose a data bundle', icon: 'wifi', tone: 'cyan', category: 'topups' },
+  { id: 'betting', name: 'Betting', description: 'Fund supported platforms', icon: 'game', tone: 'rose', category: 'more' },
+  { id: 'tv', name: 'TV', description: 'Renew your TV subscription', icon: 'tv', tone: 'purple', category: 'subscriptions' },
   { id: 'electricity', name: 'Electricity', description: 'Pay for prepaid or postpaid', icon: 'bolt', tone: 'amber', category: 'utilities' },
-  { id: 'tv', name: 'TV subscriptions', description: 'Renew your favourite channels', icon: 'tv', tone: 'purple', category: 'subscriptions' },
-  { id: 'education', name: 'Education', description: 'Exam pins and learning tools', icon: 'book', tone: 'green', category: 'more' },
+  { id: 'education', name: 'Education', description: 'Exam pins and learning tools', icon: 'book', tone: 'green', category: 'education' },
   { id: 'internet', name: 'Internet', description: 'Broadband and home internet', icon: 'router', tone: 'sky', category: 'subscriptions' },
-  { id: 'betting', name: 'Betting wallet', description: 'Fund supported platforms', icon: 'game', tone: 'rose', category: 'more' },
-  { id: 'water', name: 'Water bills', description: 'Settle your water bill', icon: 'droplet', tone: 'teal', category: 'utilities' },
+  { id: 'water', name: 'Water', description: 'Settle a water bill', icon: 'droplet', tone: 'teal', category: 'utilities' },
 ];
 
 const serviceConfigs = {
@@ -149,15 +153,11 @@ function escapeHtml(value) {
   })[character]);
 }
 
-function renderServiceCard(service, index) {
+function renderServiceCard(service) {
   return `
-    <button class="service-card" type="button" data-service="${service.id}" data-category="${service.category}" aria-haspopup="dialog" style="animation-delay:${index * 35}ms">
-      <span class="service-card-top">
-        <span class="service-icon tone-${service.tone}">${icon(service.icon, 21)}</span>
-        <span class="service-arrow">${icon('arrow-up-right', 15)}</span>
-      </span>
-      <span class="service-title">${service.name}</span>
-      <span class="service-description">${service.description}</span>
+    <button class="service-card" type="button" data-service="${service.id}" data-category="${service.category}" aria-label="${escapeHtml(service.name)}: ${escapeHtml(service.description)}" aria-haspopup="dialog" title="${escapeHtml(service.description)}">
+      <span class="service-icon tone-${service.tone}">${icon(service.icon, 24)}</span>
+      <span class="service-title">${escapeHtml(service.name)}</span>
     </button>
   `;
 }
@@ -255,19 +255,46 @@ document.getElementById('editPayment').addEventListener('click', () => {
   paymentForm.hidden = false;
 });
 
-// Service filters
-const filterButtons = [...document.querySelectorAll('.filter-button')];
-filterButtons.forEach((button) => {
+// App-style bottom navigation and service shortcuts
+const bottomNavItems = [...document.querySelectorAll('.bottom-nav-item')];
+
+function setActiveNav(activeItem) {
+  bottomNavItems.forEach((item) => {
+    const active = item === activeItem;
+    item.classList.toggle('is-active', active);
+    if (active) item.setAttribute('aria-current', 'page');
+    else item.removeAttribute('aria-current');
+  });
+}
+
+function applyServiceFilter(filter) {
+  servicesGrid.querySelectorAll('.service-card').forEach((card) => {
+    const category = card.dataset.category;
+    const visible = filter === 'all'
+      || category === filter
+      || (filter === 'bills' && ['utilities', 'subscriptions', 'education'].includes(category));
+    card.classList.toggle('is-hidden', !visible);
+  });
+}
+
+document.querySelectorAll('[data-nav-filter]').forEach((button) => {
   button.addEventListener('click', () => {
-    filterButtons.forEach((filter) => {
-      const selected = filter === button;
-      filter.classList.toggle('is-active', selected);
-      filter.setAttribute('aria-pressed', String(selected));
-    });
-    const filter = button.dataset.filter;
-    servicesGrid.querySelectorAll('.service-card').forEach((card) => {
-      card.classList.toggle('is-hidden', filter !== 'all' && card.dataset.category !== filter);
-    });
+    const filter = button.dataset.navFilter;
+    applyServiceFilter(filter);
+    const activeItem = button.classList.contains('bottom-nav-item')
+      ? button
+      : document.querySelector('[data-nav-target="home"]');
+    setActiveNav(activeItem);
+    document.getElementById('services').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+document.querySelectorAll('[data-nav-target]').forEach((button) => {
+  button.addEventListener('click', () => {
+    const target = button.dataset.navTarget;
+    setActiveNav(button);
+    if (target === 'home') applyServiceFilter('all');
+    document.getElementById(target)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 });
 
@@ -302,21 +329,49 @@ authForm.addEventListener('submit', (event) => {
   document.getElementById('authMessage').textContent = `${action} isn't connected in this preview, so no account details were submitted.`;
 });
 
-// Global button actions
-const mainNav = document.getElementById('mainNav');
-const menuToggle = document.querySelector('.menu-toggle');
-menuToggle.addEventListener('click', () => {
-  const isOpen = mainNav.classList.toggle('is-open');
-  menuToggle.setAttribute('aria-expanded', String(isOpen));
-  menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+// Dashboard feedback and global actions
+const toast = document.getElementById('toast');
+let toastTimeout;
+
+function showToast(message) {
+  toast.textContent = message;
+  toast.classList.add('is-visible');
+  window.clearTimeout(toastTimeout);
+  toastTimeout = window.setTimeout(() => toast.classList.remove('is-visible'), 2800);
+}
+
+document.getElementById('notificationButton').addEventListener('click', () => {
+  showToast("You're all caught up.");
 });
 
-document.querySelectorAll('#mainNav a').forEach((link) => {
-  link.addEventListener('click', () => {
-    mainNav.classList.remove('is-open');
-    menuToggle.setAttribute('aria-expanded', 'false');
-    menuToggle.setAttribute('aria-label', 'Open menu');
-  });
+document.getElementById('shareButton').addEventListener('click', async () => {
+  const shareData = {
+    title: 'Nexaone',
+    text: 'Everyday payments, made easy.',
+    url: window.location.href,
+  };
+
+  if (navigator.share) {
+    try {
+      await navigator.share(shareData);
+    } catch (error) {
+      if (error.name !== 'AbortError') showToast('Sharing is not available right now.');
+    }
+    return;
+  }
+
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      showToast('Nexaone link copied to clipboard.');
+      return;
+    } catch {
+      showToast('Use your browser menu to share this Nexaone page.');
+      return;
+    }
+  }
+
+  showToast('Use your browser menu to share this Nexaone page.');
 });
 
 document.addEventListener('click', (event) => {
@@ -329,30 +384,17 @@ document.addEventListener('click', (event) => {
   const authTrigger = event.target.closest('[data-auth-mode]');
   if (authTrigger) {
     event.preventDefault();
+    if (authTrigger.classList.contains('bottom-nav-item')) setActiveNav(authTrigger);
     openAuth(authTrigger.dataset.authMode);
     return;
   }
 
   const closeTrigger = event.target.closest('[data-close-dialog]');
-  if (closeTrigger) {
-    document.getElementById(closeTrigger.dataset.closeDialog)?.close();
-  }
+  if (closeTrigger) document.getElementById(closeTrigger.dataset.closeDialog)?.close();
 });
 
 [serviceDialog, authDialog].forEach((dialog) => {
   dialog.addEventListener('click', (event) => {
     if (event.target === dialog) dialog.close();
   });
-});
-
-const balanceToggle = document.getElementById('balanceToggle');
-const balanceAmount = document.getElementById('balanceAmount');
-const visibleBalance = '₦25,000.00';
-let balanceIsVisible = true;
-balanceToggle.addEventListener('click', () => {
-  balanceIsVisible = !balanceIsVisible;
-  balanceAmount.textContent = balanceIsVisible ? visibleBalance : '••••••••';
-  balanceToggle.setAttribute('aria-pressed', String(!balanceIsVisible));
-  balanceToggle.setAttribute('aria-label', balanceIsVisible ? 'Hide balance' : 'Show balance');
-  balanceToggle.innerHTML = icon(balanceIsVisible ? 'eye' : 'eye-off', 16);
 });
