@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f4f6fb" />
+    <meta name="description" content="Nexaone brings airtime, data, electricity, TV, education tools, and everyday payments together." />
+    <link rel="icon" type="image/png" href="/assets/nexaone-logo.png" />
+    <title>Nexaone — Your everyday payments</title>
+  </head>
+  <body>
+    <div class="dashboard-app" id="home">
+      <header class="app-header">
+        <div class="app-header-inner">
+          <a class="brand" href="#home" aria-label="Nexaone home">
+            <img src="/assets/nexaone-logo.png" alt="" class="brand-logo" />
+            <span class="brand-wordmark">Nexa<span>one</span></span>
+          </a>
+
+          <div class="greeting">
+            <span>Welcome back</span>
+            <strong>Hi, Abdulganiyu</strong>
+          </div>
+
+          <div class="header-tools">
+            <a class="header-icon-button" href="mailto:hello@nexaone.ng" aria-label="Contact Nexaone support" title="Support"><span data-icon="headset"></span></a>
+            <button class="header-icon-button notification-button" type="button" id="notificationButton" aria-label="Notifications"><span data-icon="bell"></span><i aria-hidden="true"></i></button>
+            <button class="profile-button" type="button" data-auth-mode="login" aria-label="Open your account"><span data-icon="user"></span></button>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard-main">
+        <section class="email-prompt" aria-label="Add an email address">
+          <div class="email-prompt-icon"><span data-icon="mail"></span><span class="email-pin" aria-hidden="true">✦</span></div>
+          <div class="email-prompt-copy">
+            <strong>Stay in the loop</strong>
+            <p>Add your email for updates and payment receipts.</p>
+          </div>
+          <button class="text-action" type="button" data-auth-mode="signup">Add email <span aria-hidden="true">→</span></button>
+        </section>
+
+        <section class="services-section" id="services" aria-labelledby="services-title">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">ALL YOUR ESSENTIALS</p>
+              <h1 id="services-title">Quick services</h1>
+            </div>
+            <button class="view-all-button" type="button" data-nav-filter="all">See all <span aria-hidden="true">›</span></button>
+          </div>
+          <div class="services-grid" id="servicesGrid" aria-label="Payment services"></div>
+        </section>
+
+        <section class="feature-promo" id="offers" aria-labelledby="promo-title">
+          <div class="promo-copy">
+            <p class="promo-kicker"><span class="promo-kicker-dot"></span> NEXAONE EVERYDAY</p>
+            <h2 id="promo-title">Your bills, all in one easy place.</h2>
+            <p>Airtime, data, power, TV and more—ready when you need them.</p>
+            <button class="promo-button" type="button" data-open-service="electricity">Pay a bill <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="promo-art" aria-hidden="true">
+            <div class="promo-art-orbit"></div>
+            <div class="promo-art-card"><span data-icon="bolt"></span><i></i><i></i><i></i></div>
+            <span class="promo-art-spark spark-a">✦</span>
+            <span class="promo-art-spark spark-b">✦</span>
+          </div>
+        </section>
+
+        <section class="invite-card" aria-label="Share Nexaone">
+          <span class="invite-icon"><span data-icon="share"></span></span>
+          <div class="invite-copy">
+            <strong>Share Nexaone with others</strong>
+            <p>Help someone make everyday payments a little easier.</p>
+          </div>
+          <button class="invite-button" type="button" id="shareButton">Share <span aria-hidden="true">↗</span></button>
+        </section>
+
+        <p class="dashboard-note"><span data-icon="shield-check"></span> Review your payment details before you continue.</p>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Main navigation">
+        <button class="bottom-nav-item is-active" type="button" data-nav-target="home" aria-current="page"><span class="bottom-nav-icon" data-icon="home"></span><span>Home</span></button>
+        <button class="bottom-nav-item" type="button" data-nav-filter="topups"><span class="bottom-nav-icon" data-icon="wifi"></span><span>Top-ups</span></button>
+        <button class="bottom-nav-item" type="button" data-nav-filter="bills"><span class="bottom-nav-icon" data-icon="bolt"></span><span>Bills</span></button>
+        <button class="bottom-nav-item" type="button" data-nav-target="offers"><span class="bottom-nav-icon" data-icon="sparkles"></span><span>Offers</span></button>
+        <button class="bottom-nav-item" type="button" data-auth-mode="login"><span class="bottom-nav-icon" data-icon="user"></span><span>Me</span></button>
+      </nav>
+    </div>
+
+    <dialog class="app-dialog service-dialog" id="serviceDialog" aria-labelledby="serviceDialogTitle">
+      <div class="dialog-heading">
+        <div class="dialog-heading-copy"><p class="section-kicker" id="serviceDialogEyebrow">PAYMENT DETAILS</p><h2 id="serviceDialogTitle">Pay a bill</h2><p id="serviceDialogSubtitle">Enter your details to prepare a payment.</p></div>
+        <button class="dialog-close" type="button" aria-label="Close payment dialog" data-close-dialog="serviceDialog"><span data-icon="close"></span></button>
+      </div>
+      <div class="demo-notice"><span class="demo-notice-icon" data-icon="info"></span><span><strong>Preview experience</strong> — no payment will be made. Service options and prices are illustrative.</span></div>
+      <form id="paymentForm" novalidate>
+        <div class="form-fields" id="serviceFields"></div>
+        <div class="dialog-form-foot"><span class="secure-note"><span data-icon="shield-check"></span> Review before you continue</span><button class="button button-primary button-large dialog-submit" type="submit">Review payment <span class="button-arrow" aria-hidden="true">→</span></button></div>
+      </form>
+      <div class="payment-result" id="paymentResult" hidden>
+        <div class="result-illustration"><span data-icon="check"></span></div>
+        <p class="section-kicker">PAYMENT PREVIEW</p>
+        <h3>Your details are ready.</h3>
+        <p class="result-lead">Take a moment to check this summary. No charge has been made.</p>
+        <div class="result-summary">
+          <div><span>Service</span><strong id="resultService">Airtime</strong></div>
+          <div><span>Recipient</span><strong id="resultRecipient">—</strong></div>
+          <div><span>Estimated total</span><strong id="resultAmount">—</strong></div>
+        </div>
+        <div class="result-reference"><span>Preview ID</span><strong id="resultReference">NX-000000</strong></div>
+        <button class="button button-primary button-large result-done" type="button" data-close-dialog="serviceDialog">Done</button>
+        <button class="result-edit" type="button" id="editPayment">Edit details</button>
+      </div>
+    </dialog>
+
+    <dialog class="app-dialog auth-dialog" id="authDialog" aria-labelledby="authDialogTitle">
+      <div class="dialog-heading">
+        <div class="dialog-heading-copy"><p class="section-kicker">WELCOME TO NEXAONE</p><h2 id="authDialogTitle">Create your account</h2><p id="authDialogSubtitle">A simpler way to stay on top of the everyday.</p></div>
+        <button class="dialog-close" type="button" aria-label="Close account dialog" data-close-dialog="authDialog"><span data-icon="close"></span></button>
+      </div>
+      <div class="demo-notice"><span class="demo-notice-icon" data-icon="info"></span><span>This website preview isn't connected to an account service yet.</span></div>
+      <form id="authForm">
+        <div class="auth-name-field" id="authNameField">
+          <label class="form-field"><span>Full name</span><input class="form-control" type="text" name="fullName" placeholder="Your name" autocomplete="name" required /></label>
+        </div>
+        <label class="form-field"><span>Email address</span><input class="form-control" type="email" name="email" placeholder="you@example.com" autocomplete="email" required /></label>
+        <label class="form-field"><span>Password</span><input class="form-control" type="password" name="password" placeholder="At least 8 characters" minlength="8" autocomplete="new-password" required /></label>
+        <p class="auth-message" id="authMessage" aria-live="polite">Sign-in and account creation will be available when authentication is connected.</p>
+        <button class="button button-primary button-large auth-submit" type="submit" id="authSubmit">Create account</button>
+      </form>
+      <p class="auth-switch" id="authSwitch">Already have an account? <button type="button" data-auth-mode="login">Log in</button></p>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
