@@ -16,7 +16,7 @@ Create a production build with `npm run build`.
 - Quick service tiles for airtime, data, betting, TV, electricity, education, internet, and water.
 - Bottom navigation, account prompt, share action, and responsive dashboard layout.
 - Interactive payment-detail and review previews.
-- Supplied Nexaone logo in `public/assets/nexaone-logo.png`.
+- Supplied Nexaone logo in `public/assets/nexaone-logo.jpeg`.
 
 ## Prototype note
 
