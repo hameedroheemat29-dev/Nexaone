@@ -190,10 +190,23 @@ select.form-control { appearance: none; padding-right: 34px; background-image: u
 .auth-dialog form { display: flex; flex-direction: column; gap: 13px; }
 .auth-name-field { display: contents; }
 .auth-name-field[hidden] { display: none; }
-.auth-message { margin: 0; padding: 10px 11px; border-radius: 10px; color: #735c68; background: #fff5f8; font-size: 10px; line-height: 1.55; }
+.auth-message { margin: 0; padding: 10px 11px; border: 1px solid #f1dce5; border-radius: 10px; color: #735c68; background: #fff7fa; font-size: 10px; line-height: 1.55; }
+.auth-message[data-state="error"] { border-color: #f1c5d2; color: #8c1d43; background: #fff3f6; }
+.auth-message[data-state="success"] { border-color: #f1d2df; color: #741444; background: #fff4f8; }
 .auth-submit { width: 100%; min-height: 46px; border-radius: 11px; font-size: 11px; }
+.button:disabled { opacity: .65; cursor: wait; transform: none; box-shadow: none; }
 .auth-switch { margin: 17px 0 0; color: #806d77; font-size: 10px; text-align: center; }
 .auth-switch button { padding: 0 0 0 4px; border: 0; color: #ab084b; background: transparent; font-size: inherit; font-weight: 700; cursor: pointer; }
+.account-state { display: flex; flex-direction: column; gap: 16px; }
+.account-summary { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 14px; border: 1px solid #f1dce5; border-radius: 14px; background: linear-gradient(115deg, #fff, #fff7fa); }
+.account-avatar { width: 42px; height: 42px; flex: 0 0 42px; display: grid; place-items: center; border: 1px solid #f4d7e2; border-radius: 13px; color: #ad084b; background: #fff0f5; }
+.account-avatar svg { width: 20px; height: 20px; }
+.account-summary div { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.account-summary div > span { color: #806a75; font-size: 9px; font-weight: 650; letter-spacing: .04em; text-transform: uppercase; }
+.account-summary strong { overflow-wrap: anywhere; color: #351324; font-size: 13px; font-weight: 750; }
+.account-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.button-secondary { min-height: 44px; padding: 0 14px; border: 1px solid #edd7e0; border-radius: 11px; color: #9d0844; background: #fff; font-size: 11px; }
+.button-secondary:hover { transform: translateY(-1px); border-color: #e6a8bf; background: #fff6f9; }
 .toast { position: fixed; z-index: 60; left: 50%; bottom: 91px; max-width: calc(100vw - 32px); padding: 12px 17px; transform: translate(-50%, 14px); border: 1px solid rgba(255,255,255,.16); border-radius: 12px; color: #fff; background: #4b102d; box-shadow: 0 13px 36px rgba(59, 8, 32, .22); font-size: 11px; opacity: 0; pointer-events: none; transition: opacity .22s ease, transform .22s ease; }
 .toast.is-visible { transform: translate(-50%, 0); opacity: 1; }
 
