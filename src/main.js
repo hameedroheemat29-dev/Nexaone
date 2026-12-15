@@ -1,4 +1,5 @@
 import './style.css';
+import { getAuthRedirectUrl, supabase, supabaseConfigured } from './supabase.js';
 
 const iconPaths = {
   'shield-check': '<path d="M12 3 19 6v5.1c0 4.5-3 8.1-7 9.9-4-1.8-7-5.4-7-9.9V6l7-3Z"/><path d="m9 12 2 2 4-4"/>',
@@ -300,36 +301,239 @@ document.querySelectorAll('[data-nav-target]').forEach((button) => {
   });
 });
 
-// Account dialog (front-end preview only)
+// Supabase-backed account and email settings
 const authDialog = document.getElementById('authDialog');
 const authForm = document.getElementById('authForm');
 const authNameField = document.getElementById('authNameField');
-const authNameInput = authNameField.querySelector('input');
+const authNameInput = document.getElementById('authNameInput');
+const authEmailField = document.getElementById('authEmailField');
+const authEmailInput = document.getElementById('authEmailInput');
+const authEmailLabel = document.getElementById('authEmailLabel');
+const authPasswordField = document.getElementById('authPasswordField');
+const authPasswordInput = document.getElementById('authPasswordInput');
+const authPasswordLabel = document.getElementById('authPasswordLabel');
+const authSubmit = document.getElementById('authSubmit');
+const authMessage = document.getElementById('authMessage');
+const authNoticeText = document.getElementById('authNoticeText');
 const authSwitch = document.getElementById('authSwitch');
+const authAccountState = document.getElementById('authAccountState');
+const accountEmail = document.getElementById('accountEmail');
+const emailPromptDescription = document.getElementById('emailPromptDescription');
+const emailPromptAction = document.getElementById('emailPromptAction');
+const walletStatus = document.getElementById('walletStatus');
+const walletAuthButton = document.getElementById('walletAuthButton');
+const profileButton = document.querySelector('.profile-button');
+let currentUser = null;
 let authMode = 'signup';
 
-function openAuth(mode = 'signup') {
-  authMode = mode;
-  const isSignup = mode === 'signup';
-  document.getElementById('authDialogTitle').textContent = isSignup ? 'Create your account' : 'Welcome back';
-  document.getElementById('authDialogSubtitle').textContent = isSignup ? 'A simpler way to stay on top of the everyday.' : 'Log in to continue to your Nexaone account.';
-  document.getElementById('authSubmit').textContent = isSignup ? 'Create account' : 'Log in';
-  authNameField.hidden = !isSignup;
-  authNameInput.required = isSignup;
-  authNameInput.autocomplete = isSignup ? 'name' : 'off';
-  document.getElementById('authMessage').textContent = 'Sign-in and account creation will be available when authentication is connected.';
-  authForm.reset();
-  if (authDialog.open) authDialog.close();
-  authDialog.showModal();
+function setAuthMessage(message = '', state = 'info') {
+  authMessage.textContent = message;
+  authMessage.dataset.state = state;
+  authMessage.hidden = !message;
 }
 
-authSwitch.innerHTML = 'Already have an account? <button type="button" data-auth-mode="login">Log in</button>';
-authForm.addEventListener('submit', (event) => {
+function describeAuthError(error) {
+  const message = String(error?.message || '').toLowerCase();
+  if (message.includes('invalid login credentials')) return 'That email and password combination could not be verified.';
+  if (message.includes('email not confirmed')) return 'Please confirm your email from the link we sent before signing in.';
+  if (message.includes('user already registered')) return 'An account may already exist for that email. Try signing in instead.';
+  if (message.includes('password') && (message.includes('weak') || message.includes('least'))) return 'Choose a stronger password with at least 8 characters.';
+  if (message.includes('rate limit') || message.includes('too many requests')) return 'Too many attempts. Please wait a little and try again.';
+  if (message.includes('already been registered')) return 'That email may already be in use. Try signing in instead.';
+  if (message.includes('same as the old email') || message.includes('same email')) return 'Enter a different email address from your current one.';
+  if (message.includes('fetch') || message.includes('network')) return 'We could not reach the account service. Check your connection and try again.';
+  return 'We could not complete that request. Please check your details and try again.';
+}
+
+function updateAuthUi(user) {
+  currentUser = user || null;
+  const signedIn = Boolean(currentUser);
+  const email = currentUser?.email || '';
+
+  emailPromptDescription.textContent = signedIn
+    ? `You’re signed in with ${email}. You can update this email anytime.`
+    : 'Add an email to create your account and receive important updates.';
+  emailPromptAction.dataset.authMode = signedIn ? 'add-email' : 'signup';
+  emailPromptAction.innerHTML = `${signedIn ? 'Change email' : 'Add email'} <span aria-hidden="true">→</span>`;
+  emailPromptAction.setAttribute('aria-label', signedIn ? 'Change your account email' : 'Create an account with your email');
+
+  walletStatus.innerHTML = `${icon('lock', 12)}<span>${signedIn ? 'Wallet balance service is not connected yet.' : 'Sign in to view your balance'}</span>`;
+  walletAuthButton.dataset.authMode = signedIn ? 'account' : 'login';
+  walletAuthButton.innerHTML = `${signedIn ? 'My account' : 'Sign in'} <span aria-hidden="true">→</span>`;
+  profileButton.dataset.authMode = signedIn ? 'account' : 'login';
+  profileButton.setAttribute('aria-label', signedIn ? 'Open your Nexaone account' : 'Sign in to your Nexaone account');
+  profileButton.title = signedIn ? 'Your account' : 'Sign in';
+  accountEmail.textContent = email;
+
+  if (authDialog.open && authMode === 'account') accountEmail.textContent = email;
+}
+
+function openAuth(mode = 'signup') {
+  if (mode === 'login' && currentUser) mode = 'account';
+  if (mode === 'signup' && currentUser) mode = 'add-email';
+  if (mode === 'account' && !currentUser) mode = 'login';
+  if (mode === 'add-email' && !currentUser) mode = 'signup';
+
+  authMode = mode;
+  const isSignup = mode === 'signup';
+  const isLogin = mode === 'login';
+  const isEmailChange = mode === 'add-email';
+  const isAccount = mode === 'account';
+  const copy = {
+    signup: ['WELCOME TO NEXAONE', 'Create your account', 'A simpler way to stay on top of the everyday.', 'Create account'],
+    login: ['WELCOME BACK', 'Sign in to Nexaone', 'Use your email and password to continue.', 'Sign in'],
+    'add-email': ['EMAIL SETTINGS', 'Change your email', 'Update the email address used to sign in to your account.', 'Send confirmation'],
+    account: ['ACCOUNT SETTINGS', 'Your account', 'Manage your Nexaone sign-in details.', ''],
+  }[mode];
+
+  document.getElementById('authDialogEyebrow').textContent = copy[0];
+  document.getElementById('authDialogTitle').textContent = copy[1];
+  document.getElementById('authDialogSubtitle').textContent = copy[2];
+  authSubmit.textContent = copy[3];
+  authForm.hidden = isAccount;
+  authAccountState.hidden = !isAccount;
+  document.getElementById('authNotice').hidden = isAccount;
+  authNameField.hidden = !isSignup;
+  authEmailField.hidden = isAccount;
+  authPasswordField.hidden = !(isSignup || isLogin);
+  authSwitch.hidden = isAccount || isEmailChange;
+  authNameInput.required = isSignup;
+  authNameInput.autocomplete = isSignup ? 'name' : 'off';
+  authEmailInput.required = !isAccount;
+  authEmailInput.autocomplete = isLogin ? 'username' : 'email';
+  authEmailLabel.textContent = isEmailChange ? 'New email address' : 'Email address';
+  authEmailInput.placeholder = isEmailChange ? 'new@example.com' : 'you@example.com';
+  authPasswordInput.required = isSignup || isLogin;
+  authPasswordInput.minLength = isSignup ? 8 : 0;
+  authPasswordInput.autocomplete = isSignup ? 'new-password' : 'current-password';
+  authPasswordLabel.textContent = isSignup ? 'Create a password' : 'Password';
+  authPasswordInput.placeholder = isSignup ? 'At least 8 characters' : 'Enter your password';
+
+  if (mode === 'signup') {
+    authSwitch.innerHTML = 'Already have an account? <button type="button" data-auth-mode="login">Sign in</button>';
+    authNoticeText.textContent = 'We’ll send a confirmation link to verify your email before your first sign-in.';
+  } else if (mode === 'login') {
+    authSwitch.innerHTML = 'New to Nexaone? <button type="button" data-auth-mode="signup">Create an account</button>';
+    authNoticeText.textContent = 'Your account is securely managed by Nexaone.';
+  } else if (isEmailChange) {
+    authNoticeText.textContent = 'For your security, the email change takes effect only after you confirm it from your inbox.';
+  }
+
+  authForm.reset();
+  authNameInput.value = '';
+  authEmailInput.value = '';
+  authPasswordInput.value = '';
+  setAuthMessage(supabaseConfigured ? '' : 'Account access is not configured for this build yet.', supabaseConfigured ? 'info' : 'error');
+
+  if (authDialog.open) authDialog.close();
+  authDialog.showModal();
+  window.setTimeout(() => {
+    if (!authDialog.open) return;
+    (isAccount ? document.getElementById('changeEmailButton') : isSignup ? authNameInput : authEmailInput).focus();
+  }, 0);
+}
+
+async function handleAuthSubmit(event) {
   event.preventDefault();
   if (!authForm.reportValidity()) return;
-  const action = authMode === 'signup' ? 'Account creation' : 'Sign-in';
-  document.getElementById('authMessage').textContent = `${action} isn't connected in this preview, so no account details were submitted.`;
+  if (!supabase) {
+    setAuthMessage('Account access is not configured for this build yet.', 'error');
+    return;
+  }
+
+  const formData = new FormData(authForm);
+  const email = String(formData.get('email') || '').trim();
+  const password = String(formData.get('password') || '');
+  const fullName = String(formData.get('fullName') || '').trim();
+  authSubmit.disabled = true;
+  authSubmit.textContent = authMode === 'signup' ? 'Creating account…' : authMode === 'login' ? 'Signing in…' : 'Sending confirmation…';
+  setAuthMessage('Please wait…');
+
+  try {
+    if (authMode === 'signup') {
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: { full_name: fullName },
+          emailRedirectTo: getAuthRedirectUrl(),
+        },
+      });
+      if (error) throw error;
+
+      authForm.reset();
+      if (data.session && data.user) {
+        updateAuthUi(data.user);
+        authDialog.close();
+        showToast('Your Nexaone account is ready.');
+      } else {
+        setAuthMessage(`Check ${email} for a confirmation link to finish creating your account.`, 'success');
+      }
+      return;
+    }
+
+    if (authMode === 'login') {
+      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      updateAuthUi(data.user);
+      authDialog.close();
+      showToast('You’re signed in to Nexaone.');
+      return;
+    }
+
+    if (authMode === 'add-email') {
+      if (!currentUser) throw new Error('Sign in before changing your account email.');
+      if (email.toLowerCase() === String(currentUser.email || '').toLowerCase()) {
+        setAuthMessage('That is already your account email. Enter a different address.', 'error');
+        return;
+      }
+
+      const { error } = await supabase.auth.updateUser(
+        { email },
+        { emailRedirectTo: getAuthRedirectUrl() },
+      );
+      if (error) throw error;
+      authForm.reset();
+      setAuthMessage(`Confirmation links are on their way. Confirm the change from your inbox before using ${email} to sign in.`, 'success');
+    }
+  } catch (error) {
+    setAuthMessage(describeAuthError(error), 'error');
+  } finally {
+    authSubmit.disabled = false;
+    authSubmit.textContent = authMode === 'signup' ? 'Create account' : authMode === 'login' ? 'Sign in' : 'Send confirmation';
+  }
+}
+
+authForm.addEventListener('submit', handleAuthSubmit);
+document.getElementById('changeEmailButton').addEventListener('click', () => openAuth('add-email'));
+document.getElementById('signOutButton').addEventListener('click', async (event) => {
+  const button = event.currentTarget;
+  if (!supabase) return;
+  button.disabled = true;
+  try {
+    const { error } = await supabase.auth.signOut();
+    if (error) throw error;
+    authDialog.close();
+    showToast('You’re signed out.');
+  } catch (error) {
+    showToast(describeAuthError(error));
+  } finally {
+    button.disabled = false;
+  }
 });
+
+if (supabase) {
+  supabase.auth.onAuthStateChange((_event, session) => updateAuthUi(session?.user || null));
+  supabase.auth.getSession().then(({ data, error }) => {
+    if (error) {
+      updateAuthUi(null);
+      return;
+    }
+    updateAuthUi(data.session?.user || null);
+  }).catch(() => updateAuthUi(null));
+} else {
+  updateAuthUi(null);
+}
 
 // Dashboard feedback and global actions
 const toast = document.getElementById('toast');
@@ -387,7 +591,12 @@ document.addEventListener('click', (event) => {
   if (authTrigger) {
     event.preventDefault();
     if (authTrigger.classList.contains('bottom-nav-item')) setActiveNav(authTrigger);
-    openAuth(authTrigger.dataset.authMode);
+    let requestedMode = authTrigger.dataset.authMode;
+    if (requestedMode === 'login') requestedMode = currentUser ? 'account' : 'login';
+    if (requestedMode === 'signup') requestedMode = currentUser ? 'add-email' : 'signup';
+    if (requestedMode === 'account' && !currentUser) requestedMode = 'login';
+    if (requestedMode === 'add-email' && !currentUser) requestedMode = 'signup';
+    openAuth(requestedMode);
     return;
   }
 

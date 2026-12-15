@@ -31,22 +31,22 @@
       </header>
 
       <main class="dashboard-main">
-        <section class="email-prompt" aria-label="Add an email address">
+        <section class="email-prompt" aria-label="Email preferences">
           <div class="email-prompt-icon"><span data-icon="mail"></span><span class="email-pin" aria-hidden="true">✦</span></div>
           <div class="email-prompt-copy">
             <strong>Stay in the loop</strong>
-            <p>Add your email for updates and payment receipts.</p>
+            <p id="emailPromptDescription">Add an email to create your account and receive important updates.</p>
           </div>
-          <button class="text-action" type="button" data-auth-mode="signup">Add email <span aria-hidden="true">→</span></button>
+          <button class="text-action" type="button" id="emailPromptAction" data-auth-mode="signup">Add email <span aria-hidden="true">→</span></button>
         </section>
 
         <section class="wallet-summary" aria-labelledby="walletBalanceTitle">
           <div class="wallet-summary-copy">
             <div class="wallet-summary-label"><span class="wallet-summary-icon" data-icon="wallet"></span><span id="walletBalanceTitle">Available wallet balance</span></div>
             <div class="wallet-summary-amount"><span>₦</span> <strong>— — —</strong></div>
-            <p><span data-icon="lock"></span> Sign in to view your balance</p>
+            <p id="walletStatus"><span data-icon="lock"></span> Sign in to view your balance</p>
           </div>
-          <button class="wallet-signin-button" type="button" data-auth-mode="login">Sign in <span aria-hidden="true">→</span></button>
+          <button class="wallet-signin-button" type="button" id="walletAuthButton" data-auth-mode="login">Sign in <span aria-hidden="true">→</span></button>
           <span class="wallet-summary-orbit" aria-hidden="true"></span>
         </section>
 
@@ -125,20 +125,30 @@
 
     <dialog class="app-dialog auth-dialog" id="authDialog" aria-labelledby="authDialogTitle">
       <div class="dialog-heading">
-        <div class="dialog-heading-copy"><p class="section-kicker">WELCOME TO NEXAONE</p><h2 id="authDialogTitle">Create your account</h2><p id="authDialogSubtitle">A simpler way to stay on top of the everyday.</p></div>
+        <div class="dialog-heading-copy"><p class="section-kicker" id="authDialogEyebrow">WELCOME TO NEXAONE</p><h2 id="authDialogTitle">Create your account</h2><p id="authDialogSubtitle">A simpler way to stay on top of the everyday.</p></div>
         <button class="dialog-close" type="button" aria-label="Close account dialog" data-close-dialog="authDialog"><span data-icon="close"></span></button>
       </div>
-      <div class="demo-notice"><span class="demo-notice-icon" data-icon="info"></span><span>This website preview isn't connected to an account service yet.</span></div>
+      <div class="demo-notice" id="authNotice"><span class="demo-notice-icon" data-icon="info"></span><span id="authNoticeText">We'll send a confirmation link to verify your email before your first sign-in.</span></div>
       <form id="authForm">
         <div class="auth-name-field" id="authNameField">
-          <label class="form-field"><span>Full name</span><input class="form-control" type="text" name="fullName" placeholder="Your name" autocomplete="name" required /></label>
+          <label class="form-field" for="authNameInput"><span>Full name</span><input class="form-control" id="authNameInput" type="text" name="fullName" placeholder="Your name" autocomplete="name" minlength="2" maxlength="100" required /></label>
         </div>
-        <label class="form-field"><span>Email address</span><input class="form-control" type="email" name="email" placeholder="you@example.com" autocomplete="email" required /></label>
-        <label class="form-field"><span>Password</span><input class="form-control" type="password" name="password" placeholder="At least 8 characters" minlength="8" autocomplete="new-password" required /></label>
-        <p class="auth-message" id="authMessage" aria-live="polite">Sign-in and account creation will be available when authentication is connected.</p>
+        <label class="form-field" id="authEmailField" for="authEmailInput"><span id="authEmailLabel">Email address</span><input class="form-control" id="authEmailInput" type="email" name="email" placeholder="you@example.com" autocomplete="email" required /></label>
+        <label class="form-field" id="authPasswordField" for="authPasswordInput"><span id="authPasswordLabel">Password</span><input class="form-control" id="authPasswordInput" type="password" name="password" placeholder="At least 8 characters" minlength="8" autocomplete="new-password" required /></label>
+        <p class="auth-message" id="authMessage" role="status" aria-live="polite" hidden></p>
         <button class="button button-primary button-large auth-submit" type="submit" id="authSubmit">Create account</button>
       </form>
       <p class="auth-switch" id="authSwitch">Already have an account? <button type="button" data-auth-mode="login">Log in</button></p>
+      <section class="account-state" id="authAccountState" aria-label="Your account" hidden>
+        <div class="account-summary">
+          <span class="account-avatar" data-icon="user"></span>
+          <div><span>Signed in as</span><strong id="accountEmail"></strong></div>
+        </div>
+        <div class="account-actions">
+          <button class="button button-secondary" type="button" id="changeEmailButton" data-auth-mode="add-email">Change email</button>
+          <button class="button button-secondary" type="button" id="signOutButton">Sign out</button>
+        </div>
+      </section>
     </dialog>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
